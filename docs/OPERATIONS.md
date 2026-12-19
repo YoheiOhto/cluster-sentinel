@@ -16,7 +16,7 @@
 ## 導入
 
 Rustツールチェインは不要です。
-[Releases](https://github.com/Lzh-Function/cluster-sentinel/releases) の
+[Releases](https://github.com/mizuno-group/cluster-sentinel/releases) の
 静的リンクバイナリ（x86_64 / aarch64）を配置します。
 
 ```bash

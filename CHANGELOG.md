@@ -3,7 +3,12 @@
 本プロジェクトは開発段階単位で構築されています
 （[docs/IMPLEMENTATION.md](docs/IMPLEMENTATION.md) §94）。
 
-## 未リリース
+## v1.0.8
+
+* Refresh agent registration when the observed GPU count first arrives or changes.
+* Expose each probe's last observation timestamp in machine-readable status reports.
+* Distinguish a CPU count fault from a GPU mismatch when both GPU counts agree.
+* Use the group release repository for agent downloads.
 
 * pruneでobservationとstate transitionを2000件ずつに分けて削除するようにしました。分割した削除はそれぞれ別のトランザクションで実行し、間に100 ms待ちます。大きなdatabaseでwrite lockを数十秒持ち続け、診断と検出が`database is locked`で失敗し、障害の記録が更新されなくなる問題を修正しました。
 * pruneでentityごとに残す件数の境目を、表全体の並べ替えではなくentityごとのインデックスで求めるようにしました。削除される記録は以前と同じです。
