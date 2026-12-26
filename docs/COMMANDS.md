@@ -1,13 +1,12 @@
 # コマンドリファレンス
 
-`sentinel`はバイナリ1つです。controllerもagentも調査用のCLIも、
-すべてこのバイナリのサブコマンドとして提供されます。
+監視結果を集める controller、各ノードで動く agent、調査用のコマンドは、いずれも同じ `sentinel` から起動します。
 
 ---
 
 ## 早見表
 
-やりたいことから引く場合。
+障害を調べるときは、まず `sentinel status` で状態を確認し、`sentinel diagnose` で判断の根拠を読みます。個別の障害を調べる場合は `sentinel incident list` の番号を `<id>` に指定します。
 
 | やりたいこと | コマンド |
 | --- | --- |
@@ -16,11 +15,11 @@
 | 対応が必要な障害の一覧 | `sentinel incident list` |
 | その障害の根拠と経緯を全部見る | `sentinel incident show <id>` |
 | 動いているはずの検査が動いているか | `sentinel audit` |
-| そもそもちゃんと監視できているのか | `sentinel explain paths` |
+| 監視の経路を確認する | `sentinel explain paths` |
 | 何をどんなコマンドで監視しているのか | `sentinel explain` |
 | あるホストの詳細を見る | `sentinel entity show <name>` |
 | その判断の元になった生データ | `sentinel entity observations <name>` |
-| 誰が誰を監視しているか | `sentinel peers` |
+| ノード間の監視関係を確認する | `sentinel peers` |
 | 依存関係のグラフ | `sentinel dependency list` |
 | このホストがSentinelからどう見えるか | `sentinel doctor` |
 | 通知が実際に届くか試す | `sentinel notify test` |

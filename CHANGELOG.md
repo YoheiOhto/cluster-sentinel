@@ -5,15 +5,15 @@
 
 ## v1.0.8
 
-* Refresh agent registration when the observed GPU count first arrives or changes.
-* Expose each probe's last observation timestamp in machine-readable status reports.
-* Distinguish a CPU count fault from a GPU mismatch when both GPU counts agree.
-* Use the group release repository for agent downloads.
+* GPU の台数を初めて取得したときと、台数が変わったときに agent の登録情報を更新します。
+* 機械処理用の状態レポートで、各検査の最終観測時刻を確認できるようになりました。
+* GPU の台数が一致している場合は、CPU 数の異常を GPU 数の不一致と区別して表示します。
+* agent のダウンロード元をグループのリリース用リポジトリに変更しました。
 
-* pruneでobservationとstate transitionを2000件ずつに分けて削除するようにしました。分割した削除はそれぞれ別のトランザクションで実行し、間に100 ms待ちます。大きなdatabaseでwrite lockを数十秒持ち続け、診断と検出が`database is locked`で失敗し、障害の記録が更新されなくなる問題を修正しました。
+* pruneでobservationとstate transitionを2000件ずつに分けて削除するようにしました。分割した削除はそれぞれ別のトランザクションで実行し、間に100 ms待ちます。大規模なデータベースで書き込みロックを数十秒間保持し、診断と検出が`database is locked`で失敗し、障害の記録が更新されなくなる問題を修正しました。
 * pruneでentityごとに残す件数の境目を、表全体の並べ替えではなくentityごとのインデックスで求めるようにしました。削除される記録は以前と同じです。
-* 診断と検出の処理がdatabaseのlockで失敗した場合、間隔を空けて3回までやり直します。
-* `sentinel prune --dry-run`は、件数を正しく数えるために全体を1つのトランザクションで実行してrollbackします。大きなdatabaseではcontrollerを停止して実行してください。
+* 診断と検出の処理がデータベースのロックで失敗した場合、間隔を空けて3回までやり直します。
+* `sentinel prune --dry-run`は、件数を正しく数えるために全体を1つのトランザクションで実行し、変更を取り消します。大規模なデータベースでは controller を停止して実行してください。
 * 参照されているobservationを確認するため、diagnosisとincidentの根拠の表にインデックスを追加しました（migration 0006）。根拠の表は小さいため、更新後の初回起動はすぐに終わります。
 * ホスト数が多い場合の容量の目安と、observationの保持期間を短くする推奨を設定ガイドに追加しました。運用ガイドには、`database is locked`が出て障害の記録が更新されない場合の対処を追加しました。
 

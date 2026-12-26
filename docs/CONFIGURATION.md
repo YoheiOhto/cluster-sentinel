@@ -1,7 +1,6 @@
 # 設定リファレンス
 
-SentinelはTOMLファイルを1つ読み込みます。既定値は
-`/etc/sentinel/config.toml`（`--config`、または環境変数`SENTINEL_CONFIG`で変更可）。
+Sentinel が読み込む設定ファイルは 1 つです。既定のパスは `/etc/sentinel/config.toml` です。別のファイルを使う場合は `--config` または環境変数 `SENTINEL_CONFIG` で指定します。
 
 設定を変更したら、サービスを再起動する前に検証してください。
 
@@ -9,9 +8,7 @@ SentinelはTOMLファイルを1つ読み込みます。既定値は
 sentinel config check
 ```
 
-最初の1件で止まらず、検出できた問題をすべて報告します。
-設定が使用不能な場合は非0で終了します。
-`sentinel config show`は実効設定を出力します。
+検出した問題がまとめて表示されます。終了コードが 0 以外なら、設定を修正してから再度検証してください。実際に使われる設定は `sentinel config show` で確認できます。
 
 ## 設定ファイルの作り方
 

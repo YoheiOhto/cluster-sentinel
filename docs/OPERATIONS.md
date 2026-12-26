@@ -1,7 +1,6 @@
 # 運用ガイド
 
-導入が済んだあと、日々どう使うかのガイドです。
-障害が出たときの読み方と、よくある症状への対処が中心です。
+障害の通知を受けたら、まず `sentinel status` で影響を受けている対象を確認します。次に `sentinel diagnose` で、どの観測結果から障害と判断したかを調べます。個別のコマンドは[早見表](COMMANDS.md#早見表)で確認できます。
 
 > 導入がまだの場合は [GETTING_STARTED.md](GETTING_STARTED.md)、
 > 本番構成へ広げる場合は [DEPLOYMENT.md](DEPLOYMENT.md) を先に。
@@ -11,7 +10,7 @@
 * 本番環境はsystemd + nativeホスト + 単一`sentinel`バイナリ。
 * Sentinelは監視対象を変更しません。
   reboot・`systemctl restart`・remount・`scontrol update`を実行しません。
-  診断と、読み取り専用な調査コマンドの提示のみを行います。
+  診断結果と、設定を変更せずに調査できるコマンドを提示します。
 
 ## 導入
 
